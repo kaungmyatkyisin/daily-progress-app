@@ -86,7 +86,7 @@ export default function RecordsPage() {
       const { data, error } = await supabase
         .from("daily_progress")
         .select("*")
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: true });
 
       if (error) {
         setErrorMessage(error.message);
