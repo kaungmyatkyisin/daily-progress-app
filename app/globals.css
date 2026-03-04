@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #020617;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f8fafc;
+    --foreground: #020617;
+  }
+}
+
+body {
+  background: #f8fafc;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "SF Pro Display", sans-serif;
+}
+
+/* Subtle animated gradient blobs background */
+.bg-animated-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-animated-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.22), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.2), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.18), transparent 55%);
+  opacity: 0.85;
+  filter: blur(40px);
+  animation: bg-shift 28s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bg-shift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(2%, 4%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(4%, -3%, 0) scale(1.05);
+  }
+}
+
+/* Entry form card animation */
+.animate-form-in {
+  animation: form-in 0.6s ease-out both;
+}
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Improve visibility of native date pickers in light theme */
+input[type="date"] {
+  background-color: #ffffff;
+  color: #020617;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 1;
+  cursor: pointer;
+}
